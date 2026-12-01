@@ -109,72 +109,48 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       </section>
 
       {/* =========================================================================
-          2. Atelier Showcase Story & Trust Bar (장인 정신 및 작업실 소개)
-          첫 화면과 아래 사진/본문 사이의 넉넉하고 자연스러운 여백 확보
+          2. Brand Handmade Fabric Banner (3번째 원본 이미지 그대로 삽입 & 자연스러운 배경 연결)
           ========================================================================= */}
-      <section id="about-section" className="relative overflow-hidden pt-16 pb-12 sm:pt-28 sm:pb-20 lg:pt-40 lg:pb-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-14 items-center">
-            {/* Left Column: Brand Story & Headline */}
-            <div className="lg:col-span-6 flex flex-col justify-center">
-              <h1 
-                aria-label="손끝에서 피어나는 선물, 사계절을 품은 패브릭."
-                className="text-[clamp(1.375rem,5.2vw,2.85rem)] leading-[1.3] sm:leading-[1.25] font-serif-kr font-extrabold text-black tracking-tight mb-5 sm:mb-6 break-keep"
-              >
-                <span className="block sm:whitespace-nowrap text-black font-extrabold">
-                  {'손끝에서 피어나는 선물,'.split('').map((char, i) => (
-                    <span
-                      key={`line1-${i}`}
-                      className="inline-block fabric-wave-char text-black font-extrabold"
-                      style={{ animationDelay: `${i * 0.11}s` }}
-                    >
-                      {char === ' ' ? '\u00A0' : char}
-                    </span>
-                  ))}
-                </span>
-                <span className="block sm:whitespace-nowrap mt-1.5 sm:mt-2 text-black font-extrabold">
-                  {'사계절을 품은 패브릭.'.split('').map((char, i) => (
-                    <span
-                      key={`line2-${i}`}
-                      className="inline-block fabric-wave-char text-black font-extrabold"
-                      style={{ animationDelay: `${(i + 4) * 0.11}s` }}
-                    >
-                      {char === ' ' ? '\u00A0' : char}
-                    </span>
-                  ))}
-                </span>
-              </h1>
+      <section
+        id="about-section"
+        className="relative w-full overflow-hidden pt-12 pb-10 sm:pt-20 sm:pb-14 lg:pt-24 lg:pb-16"
+        style={{
+          background:
+            'linear-gradient(180deg, #FFFFFF 0%, rgba(255,255,255,0) 14%, rgba(255,255,255,0) 86%, #FFFFFF 100%), linear-gradient(90deg, #E7E7DF 0%, #ECEAE3 50%, #EFEDEA 100%)',
+        }}
+      >
+        {/* Top soft blend into white page background */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-12 sm:h-16 lg:h-20 bg-gradient-to-b from-white via-white/80 to-transparent z-10"
+        />
 
-              <div className="space-y-1.5">
-                <div className="text-[11px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#7A283C] font-bold">
-                  100% hand made
-                </div>
-                <div className="text-[11px] sm:text-xs uppercase tracking-[0.08em] sm:tracking-[0.14em] text-[#7A283C] font-bold leading-relaxed break-keep">
-                  100% made in korea (Fabric, Cutting, Finishing &amp; Packaging)
-                </div>
-              </div>
-            </div>
-
-            {/* Right Column: Hero Visual Studio Shot with half-thickness #FFD6D6 frame */}
-            <div className="lg:col-span-6 relative">
-              <div className="relative rounded-2xl overflow-hidden p-1 sm:p-1.5 bg-[#FFD6D6] shadow-md group">
-                <div className="rounded-xl overflow-hidden aspect-[16/10] lg:aspect-[4/3] bg-white">
-                  <img
-                    src="/assets/aistudio/hero_workshop_cropped.png"
-                    alt="봉봉 작업대 위의 핸드메이드 담요, 천연염색 스카프, 자수 손수건"
-                    className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]"
-                    referrerPolicy="no-referrer"
-                    loading="eager"
-                    onError={(e) => {
-                      e.currentTarget.src = "/assets/aistudio/image_9c7da4d3.png";
-                    }}
-                  />
-                </div>
-              </div>
-            </div>
+        <div className="relative max-w-[1440px] mx-auto px-0 sm:px-6 lg:px-10">
+          <div
+            className="relative w-full"
+            style={{
+              WebkitMaskImage:
+                'linear-gradient(to right, transparent 0%, black 2.5%, black 98%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 3.5%, black 98%, transparent 100%)',
+              WebkitMaskComposite: 'source-in',
+              maskImage:
+                'linear-gradient(to right, transparent 0%, black 2.5%, black 98%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 3.5%, black 98%, transparent 100%)',
+              maskComposite: 'intersect',
+            }}
+          >
+            <img
+              src="/assets/aistudio/_________a571e497.png"
+              alt="100% 자체제작 국내생산 핸드메이드 패브릭"
+              className="w-full h-auto block select-none"
+              loading="eager"
+            />
           </div>
-
         </div>
+
+        {/* Bottom soft blend back into white page background */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-12 sm:h-16 lg:h-20 bg-gradient-to-t from-white via-white/80 to-transparent z-10"
+        />
       </section>
     </div>
   );
